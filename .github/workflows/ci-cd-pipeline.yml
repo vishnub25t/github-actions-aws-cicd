@@ -79,8 +79,7 @@ jobs:
     deploy-dev-server:
       needs: login
       runs-on: [self-hosted ,Linux]
-      env:
-        image_tag: ${{ github.sha }}
+     
     
       steps:
         - name: aws EC2 login
@@ -92,7 +91,7 @@ jobs:
 
     
         - name: Pull latest Image
-          run: docker pull ${{ vars.DOCKERHUB_USERNAME }}/vishnu-lab:$image_tag
+          run: docker pull ${{ vars.DOCKERHUB_USERNAME }}/vishnu-lab:latest
           
         - name: Stop old container
           run: |
