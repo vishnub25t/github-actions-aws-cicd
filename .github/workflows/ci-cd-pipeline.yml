@@ -99,5 +99,5 @@ jobs:
             docker rm  my-app || true
 
         - name: Start new container
-          run: docker run -d --name my-app -p 80:3000 --restart unless-stopped pull ${{ vars.DOCKERHUB_USERNAME }}/vishnu-lab:$image_tag
+          run: docker run -d --name my-app -p 80:3000 --restart unless-stopped pull ${{ vars.DOCKERHUB_USERNAME }}/vishnu-lab:latest
           
