@@ -79,6 +79,8 @@ jobs:
     deploy-dev-server:
       needs: login
       runs-on: [self-hosted ,Linux]
+      env:
+        image_tag: ${{ github.sha }}
     
       steps:
         - name: aws EC2 login
