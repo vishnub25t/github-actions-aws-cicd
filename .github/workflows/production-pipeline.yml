@@ -21,7 +21,7 @@ jobs:
               run: echo "image_tag=${GITHUB_SHA::7}" >> $GITHUB_ENV  
     
         
-            - name: Pull latest Image
+            - name: QA test passed image
               run: docker pull ${{ vars.DOCKERHUB_USERNAME }}/vishnu-lab:$image_tag
               
             - name: Stop old container
