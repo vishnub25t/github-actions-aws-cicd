@@ -1,0 +1,34 @@
+name: production pipeline
+
+on:
+  workflow_dispatch:
+  #push:
+    #branches: ["main"]
+
+jobs:
+  deploy-dev-server:
+      runs-on: [self-hosted, prod]
+          
+      steps:
+            - name: aws EC2 login
+              uses: appleboy/ssh-action@v1.2.0
+              with:
+                host: ${{ secrets.PROD_EC2_HOST }}
+                username: ${{ secrets.PROD_EC2_USER }}
+                key: ${{ secrets.PROD_EC2_SSH_KEY }}
+    
+            - name: Set Image Tag
+              run: echo "image_tag=${GITHUB_SHA::7}" >> $GITHUB_ENV  
+    
+        
+            - name: Pull latest Image
+              run: docker pull ${{ vars.DOCKERHUB_USERNAME }}/vishnu-lab:$image_tag
+              
+            - name: Stop old container
+              run: |
+                docker stop my-app || true
+                docker rm  my-app || true
+    
+            - name: Start new container
+              run: docker run -d --name my-app -p 80:3000 --restart unless-stopped  ${{ vars.DOCKERHUB_USERNAME }}/vishnu-lab:$image_tag
+              
